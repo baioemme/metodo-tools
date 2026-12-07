@@ -1,5 +1,6 @@
 //! Grafo delle attività: file `T-NNN.md` con intestazione TOML tra `+++`.
 
+mod done;
 mod report;
 mod scope;
 mod state;
@@ -12,11 +13,11 @@ use serde::Deserialize;
 
 use crate::{Config, Outcome};
 
+pub use done::done;
 pub use report::{next, render, show};
 pub use scope::scope;
 
-const USAGE: &str =
-    "Uso: tasks next | show T-012 | check | scope [T-012] [--base RIF] | render | --version";
+const USAGE: &str = "Uso: tasks next | show T-012 | check | scope [T-012] [--base RIF] | done T-012 | render | --version";
 
 /// Stato scritto nel file. `doing` e `review` si ricavano da git.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
@@ -261,6 +262,7 @@ pub fn command(root: &Path, config: &Config, args: &[String]) -> Outcome {
         }
         ["render"] => Ok(render(&load_valid(root, config)?)),
         ["scope", rest @ ..] => scope(root, config, rest),
+        ["done", id] => done(root, config, id),
         _ => Err(vec![USAGE.to_owned()]),
     }
 }
