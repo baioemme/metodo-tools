@@ -1,6 +1,6 @@
 [package]
 name = "metodo-tools"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Controlli del metodo di lavoro: grafo delle attività, architettura, ordine della cartella"

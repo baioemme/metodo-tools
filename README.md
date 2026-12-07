@@ -1,15 +1,15 @@
 # metodo-tools
 
 Controlli del metodo di lavoro, comuni a più progetti.
-Tre programmi (`tasks`, `archcheck`, `tidy`), tutti in sola lettura: si lanciano da qualsiasi cartella di un repository git
-e leggono `metodo.toml` nella sua radice.
+Tre programmi (`tasks`, `archcheck`, `tidy`), in sola lettura tranne `tasks done`: si lanciano da qualsiasi cartella di
+un repository git e leggono `metodo.toml` nella sua radice.
 
 ## Installazione
 
 A versione fissata, con il tag:
 
 ```
-cargo install --locked --git https://github.com/baioemme/metodo-tools --tag v0.2.0
+cargo install --locked --git https://github.com/baioemme/metodo-tools --tag v0.3.0
 ```
 
 ## Comandi
@@ -20,6 +20,7 @@ cargo install --locked --git https://github.com/baioemme/metodo-tools --tag v0.2
 | `tasks show T-012` | Attività, stato, dipendenze dirette e ADR collegati |
 | `tasks check` | Intestazioni, sezioni, ADR, `touches`, cicli e stati incoerenti |
 | `tasks scope [T-012] [--base RIF]` | File cambiati dal ramo rispetto a `touches`. Senza id lo ricava dal ramo `t/T-012-…` |
+| `tasks done T-012` | Scrive `status = "done"` nell'intestazione dell'attività, solo se le dipendenze sono completate. Unico comando che modifica un file |
 | `tasks render` | Diagramma Mermaid delle attività |
 | `archcheck` | Dipendenze interne del workspace Cargo (`cargo metadata`) rispetto a quelle consentite |
 | `tidy` | File fuori posto o troppo grandi, possibili segreti e percorsi personali, link rotti, README mancanti |

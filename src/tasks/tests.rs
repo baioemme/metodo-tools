@@ -125,3 +125,21 @@ fn touches_must_be_module_or_path() {
     assert!(valid_part(&config, "locales/core.it.toml"));
     assert!(!valid_part(&config, "engine"));
 }
+
+#[test]
+fn set_done_changes_only_the_header_status() {
+    let text = format!("{OK}status = \"todo\"\n");
+    let new = done::set_done(&text).unwrap();
+    assert!(new.contains("phase=0\nstatus = \"done\"\ndepends_on"));
+    assert!(new.ends_with("status = \"todo\"\n"), "il corpo non cambia");
+    assert_eq!(parse(&new).unwrap().status, FileStatus::Done);
+}
+
+#[test]
+fn set_done_keeps_crlf_and_rejects_missing_status() {
+    let crlf = OK.replace('\n', "\r\n");
+    let new = done::set_done(&crlf).unwrap();
+    assert!(new.contains("status = \"done\"\r\n"));
+    assert_eq!(new.matches("\r\n").count(), crlf.matches("\r\n").count());
+    assert!(done::set_done(&OK.replace("status=\"todo\"\n", "")).is_err());
+}
